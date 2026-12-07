@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
+
+# 规则索引产物（本地生成）
+/AGENTS.md
+
+# 本机规则（不提交）
+/AGENTS.local.md
+
+
+# 规则索引生成物（本地生成）
+/docs/agents/AGENTS.md

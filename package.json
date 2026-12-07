@@ -1,0 +1,67 @@
+{
+  "name": "@uilo/kit-unit",
+  "version": "0.1.0",
+  "description": "Uilo 响应式单位转换：桌面 px、移动端 rem",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "lint:fix": "eslint . --fix",
+    "format:check": "prettier --check .",
+    "test:coverage": "vitest run --coverage",
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
+    "ci": "uilo-ci",
+    "test:watch": "vitest",
+    "prepare": "simple-git-hooks",
+    "postinstall": "uilo-rules index --write"
+  },
+  "devDependencies": {
+    "@uilo/cli-config": "^0.1.1",
+    "@uilo/cli-rules": "^0.1.0",
+    "@uilo/lint-config": "^0.1.1",
+    "@vitest/browser": "2.1.9",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "lint-staged": "^15.2.11",
+    "playwright": "1.65.1",
+    "prettier": "^3.4.2",
+    "simple-git-hooks": "^2.11.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "prettier": "@uilo/lint-config/prettier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UiloOrg/kit-unit.git"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "uilo": {
+    "titles": {
+      "zh-CN": "响应式单位",
+      "en-US": "Responsive units"
+    }
+  }
+}
