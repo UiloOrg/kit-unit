@@ -6,7 +6,7 @@
 ## 定位
 
 - 包名：`@uilo/kit-unit`，分类：`functions`
-- 能力：设计稿 px 到运行单位的转换；桌面保持 `px`，移动端（`pointer: coarse` 或 `html[data-uilo-touch]`）转换为 `rem`，用于 template / script 内联样式。
+- 能力：布局尺寸统一输出 `px`（`px()` / `toUnit()`）；字号用 `toFontUnit()` 输出 `rem`，跟随用户字体设置；`isMobileUnitMode()` 仅用于交互行为判断。
 - 不处理布局断点、主题与组件样式；组件样式仍使用 `--uilo-*` token。
 
 ## 命令
@@ -23,7 +23,7 @@
 
 - 测试放 `tests/`，使用 Vitest Browser Mode，禁止 jsdom。
 - 公共 API 必须有 TSDoc 与测试；不引入平台运行时或直接请求。
-- 根字号默认固定 16；不得用 JS 监听 resize 改根字号。
+- 组件样式优先用 `--uilo-font-*` token；不得用 JS 监听 resize 改根字号，也不得把布局尺寸转 rem。
 
 ## 规则加载（必读）
 

@@ -43,6 +43,7 @@ const mobile = toUnit(320, { mobile: true });
 <style scoped>
 .unit-demo {
   box-sizing: border-box;
+  max-width: 100%;
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);

@@ -30,7 +30,7 @@
     "postinstall": "uilo-rules index --write"
   },
   "devDependencies": {
-    "@uilo/cli-config": "^0.1.1",
+    "@uilo/cli-config": "^0.1.2",
     "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.1",
     "@vitest/browser": "2.1.9",

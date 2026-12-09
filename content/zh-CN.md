@@ -1,11 +1,12 @@
-响应式单位转换：桌面保持 `px`，移动端转换为 `rem`，用于 template / script 中的内联样式。
+布局尺寸转换：布局始终输出 `px`，不随根字号或触屏模式缩放；字号用 `toFontUnit()` 输出 `rem`，跟随用户字体设置。
 
 ## 使用
 
 ```ts
-import { px } from '@uilo/kit-unit';
+import { px, toFontUnit } from '@uilo/kit-unit';
 
 const style = { width: px(320), padding: px(16) };
+const font = toFontUnit(14);
 ```
 
 ```html
@@ -14,9 +15,8 @@ const style = { width: px(320), padding: px(16) };
 </template>
 ```
 
-- 桌面（`pointer: fine`）输出 `320px`、`16px`。
-- 触屏（`pointer: coarse`）或文档站预览（`html[data-uilo-touch]`）输出 `20rem`、`1rem`。
-- 默认根字号固定 16；应用需要不同基准时传 `{ rootFontSize }`。
-- SSR 与非浏览器环境按桌面处理；`data-uilo-mobile="off"` 可显式关闭移动端转换。
+- 布局尺寸（*px）始终输出 `320px`、`16px`，不随根字号或触屏缩放。
+- 字号用 `toFontUnit(14)` 输出 `0.875rem`，跟随浏览器默认字号/系统文字缩放；组件样式优先用 `--uilo-font-*` token。
+- SSR 与非浏览器环境保持 `px`；`isMobileUnitMode()` 只用于交互行为判断，`data-uilo-mobile="off"` 可关闭。
 - 只转换内联样式中的设计稿尺寸；组件样式仍使用 `--uilo-*` token，不使用本函数。
 - ESLint `uilo/no-inline-px` 会拦截 `.vue` 中内联样式的非零 px，`0px`、token fallback 与组件 props 默认值除外。
