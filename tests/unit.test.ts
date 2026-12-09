@@ -15,27 +15,27 @@ describe('parsePx', () => {
 });
 
 describe('px / toUnit', () => {
-  it('布局尺寸始终输出 px', () => {
-    expect(px(320)).toBe('320px');
-    expect(px('16px')).toBe('16px');
-    expect(toUnit(320)).toBe('320px');
+  it('布局尺寸输出 --uilo-unit 表达式', () => {
+    expect(px(320)).toBe('calc(320 * var(--uilo-unit))');
+    expect(px('16px')).toBe('calc(16 * var(--uilo-unit))');
+    expect(toUnit(320)).toBe('calc(320 * var(--uilo-unit))');
   });
 
   it('触屏环境不改变布局单位', () => {
     const root = document.documentElement;
     root.dataset.uiloTouch = 'true';
-    expect(px(320)).toBe('320px');
+    expect(px(320)).toBe('calc(320 * var(--uilo-unit))');
     root.dataset.uiloMobile = 'off';
-    expect(px(320)).toBe('320px');
+    expect(px(320)).toBe('calc(320 * var(--uilo-unit))');
     delete root.dataset.uiloTouch;
     delete root.dataset.uiloMobile;
   });
 });
 
 describe('toFontUnit', () => {
-  it('按根字号换算 rem', () => {
-    expect(toFontUnit(16)).toBe('1rem');
-    expect(toFontUnit(14)).toBe('0.875rem');
+  it('默认输出 --uilo-font-unit 表达式', () => {
+    expect(toFontUnit(16)).toBe('calc(16 * var(--uilo-font-unit))');
+    expect(toFontUnit(14)).toBe('calc(14 * var(--uilo-font-unit))');
   });
 
   it('支持自定义根字号与精度', () => {

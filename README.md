@@ -1,10 +1,17 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # Responsive units @uilo/kit-unit
 
 English | [简体中文](https://github.com/UiloOrg/kit-unit/blob/main/README.zh-CN.md)
 
 > Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
 
-Responsive unit conversion: keep `px` on desktop and switch to `rem` on mobile for inline styles in templates and scripts.
+Converts incoming sizes for the current responsive plan: layout uses `calc(n * var(--uilo-unit))` (1px by default) and typography uses `calc(n * var(--uilo-font-unit))` (0.0625rem by default); touch mode never changes layout units.
 
 - Category：Functions
 - Since：0.1.0
@@ -21,22 +28,22 @@ pnpm add @uilo/kit-unit
 
 ```vue
 <script setup lang="ts">
-import { px, toUnit } from '@uilo/kit-unit';
+import { px, toFontUnit } from '@uilo/kit-unit';
 
 const style = {
   width: px(320),
   padding: px(16),
 };
 
-const desktop = toUnit(320, { mobile: false });
-const mobile = toUnit(320, { mobile: true });
+const layout = px(320);
+const font = toFontUnit(14);
 </script>
 
 <template>
   <div class="unit-demo" :style="style">
     <p class="unit-demo__title">px(320) → {{ px(320) }}</p>
-    <p class="unit-demo__row">Desktop {{ desktop }}</p>
-    <p class="unit-demo__row">Mobile {{ mobile }}</p>
+    <p class="unit-demo__row">Layout {{ layout }}</p>
+    <p class="unit-demo__row">Font {{ font }}</p>
   </div>
 </template>
 
@@ -66,9 +73,10 @@ const mobile = toUnit(320, { mobile: true });
 ## Usage
 
 ```ts
-import { px } from '@uilo/kit-unit';
+import { px, toFontUnit } from '@uilo/kit-unit';
 
 const style = { width: px(320), padding: px(16) };
+const font = toFontUnit(14);
 ```
 
 ```html
@@ -77,10 +85,9 @@ const style = { width: px(320), padding: px(16) };
 </template>
 ```
 
-- Desktop (`pointer: fine`) returns `320px` and `16px`.
-- Touch (`pointer: coarse`) or the docs preview (`html[data-uilo-touch]`) returns `20rem` and `1rem`.
-- The root font size is fixed at 16 by default; pass `{ rootFontSize }` when the app uses a different base.
-- SSR and non-browser environments use desktop units; `data-uilo-mobile="off"` disables the mobile conversion.
+- `px(320)` returns `calc(320 * var(--uilo-unit))`; `--uilo-unit` stays 1px and never scales with the root font size or touch mode.
+- `toFontUnit(14)` returns `calc(14 * var(--uilo-font-unit))`, following user font settings; component styles should prefer `--uilo-font-*` tokens.
+- Passing `rootFontSize` makes `toFontUnit()` return `rem` for that root; `isMobileUnitMode()` is for behavior only, and `data-uilo-mobile="off"` disables it.
 - Only use this for inline design sizes; component styles keep using `--uilo-*` tokens.
 - ESLint `uilo/no-inline-px` rejects non-zero inline px in `.vue`; `0px`, token fallbacks, and component prop defaults are allowed.
 
@@ -111,26 +118,37 @@ isMobileUnitMode(): boolean
 #### `toUnit`
 
 ```ts
-toUnit(value: DesignSize, options?: UnitOptions): string
+toUnit(value: DesignSize): string
 ```
 
-| Parameter  | Type          | Default | Description |
-| ---------- | ------------- | ------- | ----------- |
-| `value`    | `DesignSize`  | —       | —           |
-| `options?` | `UnitOptions` | `{}`    | —           |
+| Parameter | Type         | Default | Description |
+| --------- | ------------ | ------- | ----------- |
+| `value`   | `DesignSize` | —       | —           |
 
 **Returns**：`string`
 
 #### `px`
 
 ```ts
-px(value: DesignSize, options?: UnitOptions): string
+px(value: DesignSize): string
 ```
 
-| Parameter  | Type          | Default | Description |
-| ---------- | ------------- | ------- | ----------- |
-| `value`    | `DesignSize`  | —       | —           |
-| `options?` | `UnitOptions` | `{}`    | —           |
+| Parameter | Type         | Default | Description |
+| --------- | ------------ | ------- | ----------- |
+| `value`   | `DesignSize` | —       | —           |
+
+**Returns**：`string`
+
+#### `toFontUnit`
+
+```ts
+toFontUnit(value: DesignSize, options?: FontUnitOptions): string
+```
+
+| Parameter  | Type              | Default | Description |
+| ---------- | ----------------- | ------- | ----------- |
+| `value`    | `DesignSize`      | —       | —           |
+| `options?` | `FontUnitOptions` | `{}`    | —           |
 
 **Returns**：`string`
 
@@ -142,10 +160,15 @@ px(value: DesignSize, options?: UnitOptions): string
 number | `${number}px`;
 ```
 
+#### `FontUnitOptions`
+
+| Field           | Type     | Default | Description |
+| --------------- | -------- | ------- | ----------- |
+| `rootFontSize?` | `number` | `—`     | —           |
+| `precision?`    | `number` | `—`     | —           |
+
 #### `UnitOptions`
 
-| Field           | Type      | Default | Description |
-| --------------- | --------- | ------- | ----------- |
-| `mobile?`       | `boolean` | `—`     | —           |
-| `rootFontSize?` | `number`  | `—`     | —           |
-| `precision?`    | `number`  | `—`     | —           |
+| Field     | Type      | Default | Description |
+| --------- | --------- | ------- | ----------- |
+| `mobile?` | `boolean` | `—`     | —           |

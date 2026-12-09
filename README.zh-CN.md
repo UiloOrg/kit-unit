@@ -1,10 +1,17 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # 响应式单位 @uilo/kit-unit
 
 [English](https://github.com/UiloOrg/kit-unit/blob/main/README.md) | 简体中文
 
 > 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
 
-响应式单位转换：桌面保持 `px`，移动端转换为 `rem`，用于 template / script 中的内联样式。
+按当前响应式方案转换传入尺寸：布局输出 `calc(n * var(--uilo-unit))`（默认 1px），字号输出 `calc(n * var(--uilo-font-unit))`（默认 0.0625rem），不随触屏模式切换布局单位。
 
 - 分类：前端函数
 - 起始版本：0.1.0
@@ -21,22 +28,22 @@ pnpm add @uilo/kit-unit
 
 ```vue
 <script setup lang="ts">
-import { px, toUnit } from '@uilo/kit-unit';
+import { px, toFontUnit } from '@uilo/kit-unit';
 
 const style = {
   width: px(320),
   padding: px(16),
 };
 
-const desktop = toUnit(320, { mobile: false });
-const mobile = toUnit(320, { mobile: true });
+const layout = px(320);
+const font = toFontUnit(14);
 </script>
 
 <template>
   <div class="unit-demo" :style="style">
     <p class="unit-demo__title">px(320) → {{ px(320) }}</p>
-    <p class="unit-demo__row">桌面 {{ desktop }}</p>
-    <p class="unit-demo__row">移动 {{ mobile }}</p>
+    <p class="unit-demo__row">布局 {{ layout }}</p>
+    <p class="unit-demo__row">字号 {{ font }}</p>
   </div>
 </template>
 
@@ -66,9 +73,10 @@ const mobile = toUnit(320, { mobile: true });
 ## 使用
 
 ```ts
-import { px } from '@uilo/kit-unit';
+import { px, toFontUnit } from '@uilo/kit-unit';
 
 const style = { width: px(320), padding: px(16) };
+const font = toFontUnit(14);
 ```
 
 ```html
@@ -77,10 +85,9 @@ const style = { width: px(320), padding: px(16) };
 </template>
 ```
 
-- 桌面（`pointer: fine`）输出 `320px`、`16px`。
-- 触屏（`pointer: coarse`）或文档站预览（`html[data-uilo-touch]`）输出 `20rem`、`1rem`。
-- 默认根字号固定 16；应用需要不同基准时传 `{ rootFontSize }`。
-- SSR 与非浏览器环境按桌面处理；`data-uilo-mobile="off"` 可显式关闭移动端转换。
+- 布局尺寸 `px(320)` 输出 `calc(320 * var(--uilo-unit))`，`--uilo-unit` 默认 1px，不随根字号或触屏缩放。
+- 字号 `toFontUnit(14)` 输出 `calc(14 * var(--uilo-font-unit))`，跟随用户字体设置；组件样式优先用 `--uilo-font-*` token。
+- 传入 `rootFontSize` 时 `toFontUnit()` 按该根字号输出 `rem`；`isMobileUnitMode()` 只用于交互行为判断，`data-uilo-mobile="off"` 可关闭。
 - 只转换内联样式中的设计稿尺寸；组件样式仍使用 `--uilo-*` token，不使用本函数。
 - ESLint `uilo/no-inline-px` 会拦截 `.vue` 中内联样式的非零 px，`0px`、token fallback 与组件 props 默认值除外。
 
@@ -108,43 +115,60 @@ parsePx(value: DesignSize): number
 isMobileUnitMode(): boolean
 ```
 
-当前是否使用移动端单位。
+当前是否为触屏环境。
 文档站预览通过 `html[data-uilo-touch]` 模拟触屏；`data-uilo-mobile="off"` 可显式关闭。
+仅用于交互行为判断，不再参与布局单位换算。
 
 **返回值**：`boolean`
 
 #### `toUnit`
 
 ```ts
-toUnit(value: DesignSize, options?: UnitOptions): string
+toUnit(value: DesignSize): string
 ```
 
-把设计稿像素转换为当前端可用的长度单位。
-桌面保持 `px`，移动端转换为 `rem`；SSR 默认按桌面处理。
+布局尺寸转换为当前响应式方案的布局单位表达式。
 
-| 参数       | 类型          | 默认值 | 说明               |
-| ---------- | ------------- | ------ | ------------------ |
-| `value`    | `DesignSize`  | —      | 设计稿像素值。     |
-| `options?` | `UnitOptions` | `{}`   | 模式与根字号覆盖。 |
+**已废弃**：使用 `px()`；保留本函数仅为 0.x 迁移兼容。
+
+| 参数    | 类型         | 默认值 | 说明           |
+| ------- | ------------ | ------ | -------------- |
+| `value` | `DesignSize` | —      | 设计稿像素值。 |
 
 **返回值**：`string`
 
 #### `px`
 
 ```ts
-px(value: DesignSize, options?: UnitOptions): string
+px(value: DesignSize): string
 ```
 
-内联样式使用的响应式 px：桌面 `px`、移动端 `rem`。
+布局尺寸转换为 `calc(n * var(--uilo-unit))`。
+`--uilo-unit` 默认 1px，只做布局设计单位，不随根字号或触屏模式缩放。
 
 **示例**：
 
 `<div :style="{ width: px(320), padding: px(16) }" />`
 
-| 参数       | 类型          | 默认值 | 说明               |
-| ---------- | ------------- | ------ | ------------------ |
-| `value`    | `DesignSize`  | —      | 设计稿像素值。     |
-| `options?` | `UnitOptions` | `{}`   | 模式与根字号覆盖。 |
+| 参数    | 类型         | 默认值 | 说明           |
+| ------- | ------------ | ------ | -------------- |
+| `value` | `DesignSize` | —      | 设计稿像素值。 |
+
+**返回值**：`string`
+
+#### `toFontUnit`
+
+```ts
+toFontUnit(value: DesignSize, options?: FontUnitOptions): string
+```
+
+字号转换为 `calc(n * var(--uilo-font-unit))`，跟随用户字体设置。
+传入 `rootFontSize` 时按该根字号输出 `rem`；组件样式优先使用 `--uilo-font-*` token。
+
+| 参数       | 类型              | 默认值 | 说明                      |
+| ---------- | ----------------- | ------ | ------------------------- |
+| `value`    | `DesignSize`      | —      | 设计稿像素值。            |
+| `options?` | `FontUnitOptions` | `{}`   | 自定义根字号与 rem 精度。 |
 
 **返回值**：`string`
 
@@ -158,12 +182,19 @@ px(value: DesignSize, options?: UnitOptions): string
 number | `${number}px`;
 ```
 
+#### `FontUnitOptions`
+
+字号换算选项。
+
+| 字段            | 类型     | 默认值 | 说明                                                             |
+| --------------- | -------- | ------ | ---------------------------------------------------------------- |
+| `rootFontSize?` | `number` | `—`    | 自定义根字号；传入时按 rem 换算，未传入时走 `--uilo-font-unit`。 |
+| `precision?`    | `number` | `—`    | 自定义根字号分支的 rem 小数位，默认 4。                          |
+
 #### `UnitOptions`
 
-单位转换选项。
+兼容旧签名；`mobile` 已不再影响布局单位。
 
-| 字段            | 类型      | 默认值 | 说明                                       |
-| --------------- | --------- | ------ | ------------------------------------------ |
-| `mobile?`       | `boolean` | `—`    | 强制使用移动端单位；不传时按运行环境判断。 |
-| `rootFontSize?` | `number`  | `—`    | rem 的根字号，默认 16。                    |
-| `precision?`    | `number`  | `—`    | rem 保留的小数位，默认 4。                 |
+| 字段      | 类型      | 默认值 | 说明 |
+| --------- | --------- | ------ | ---- |
+| `mobile?` | `boolean` | `—`    | —    |

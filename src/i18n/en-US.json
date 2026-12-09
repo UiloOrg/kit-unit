@@ -1,0 +1,5 @@
+{
+  "meta.title": "Responsive units",
+  "meta.description": "Converts incoming sizes for the current responsive plan: layout uses `calc(n * var(--uilo-unit))` (1px by default) and typography uses `calc(n * var(--uilo-font-unit))` (0.0625rem by default); touch mode never changes layout units.",
+  "examples.BasicDemo": "Basic usage"
+}

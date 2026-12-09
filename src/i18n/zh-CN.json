@@ -1,0 +1,5 @@
+{
+  "meta.title": "响应式单位",
+  "meta.description": "按当前响应式方案转换传入尺寸：布局输出 `calc(n * var(--uilo-unit))`（默认 1px），字号输出 `calc(n * var(--uilo-font-unit))`（默认 0.0625rem），不随触屏模式切换布局单位。",
+  "examples.BasicDemo": "基础用法"
+}

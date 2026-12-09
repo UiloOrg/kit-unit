@@ -3,9 +3,9 @@ export type DesignSize = number | `${number}px`;
 
 /** 字号换算选项。 */
 export interface FontUnitOptions {
-  /** rem 的根字号，默认 16。 */
+  /** 自定义根字号；传入时按 rem 换算，未传入时走 `--uilo-font-unit`。 */
   rootFontSize?: number;
-  /** rem 保留的小数位，默认 4。 */
+  /** 自定义根字号分支的 rem 小数位，默认 4。 */
   precision?: number;
 }
 
@@ -15,7 +15,6 @@ export interface UnitOptions extends FontUnitOptions {
   mobile?: boolean;
 }
 
-const DEFAULT_ROOT_FONT_SIZE = 16;
 const DEFAULT_PRECISION = 4;
 const PX_VALUE = /^(-?\d+(?:\.\d+)?)px$/;
 
@@ -42,29 +41,33 @@ export const isMobileUnitMode = (): boolean => {
 };
 
 /**
- * 布局尺寸统一输出 `px`，不随根字号或触屏模式缩放。
+ * 布局尺寸转换为当前响应式方案的布局单位表达式。
  * @param value 设计稿像素值。
  * @deprecated 使用 `px()`；保留本函数仅为 0.x 迁移兼容。
  */
 export const toUnit = (value: DesignSize): string => px(value);
 
 /**
- * 内联布局样式使用的像素值：始终 `px`，不随根字号缩放。
+ * 布局尺寸转换为 `calc(n * var(--uilo-unit))`。
+ * `--uilo-unit` 默认 1px，只做布局设计单位，不随根字号或触屏模式缩放。
  * @param value 设计稿像素值。
  * @example
  * `<div :style="{ width: px(320), padding: px(16) }" />`
  */
-export const px = (value: DesignSize): string => `${parsePx(value)}px`;
+export const px = (value: DesignSize): string => `calc(${parsePx(value)} * var(--uilo-unit))`;
 
 /**
- * 把设计稿字号换算为 `rem`，让文字跟随用户字体设置。
- * 组件样式优先使用 `--uilo-font-*` token；本函数只用于内联字号与示例。
+ * 字号转换为 `calc(n * var(--uilo-font-unit))`，跟随用户字体设置。
+ * 传入 `rootFontSize` 时按该根字号输出 `rem`；组件样式优先使用 `--uilo-font-*` token。
  * @param value 设计稿像素值。
- * @param options 根字号与精度覆盖。
+ * @param options 自定义根字号与 rem 精度。
  */
 export const toFontUnit = (value: DesignSize, options: FontUnitOptions = {}): string => {
   const pixels = parsePx(value);
-  const rootFontSize = options.rootFontSize ?? DEFAULT_ROOT_FONT_SIZE;
+  if (options.rootFontSize === undefined) {
+    return `calc(${pixels} * var(--uilo-font-unit))`;
+  }
+  const rootFontSize = options.rootFontSize;
   if (rootFontSize <= 0) throw new RangeError('rootFontSize must be greater than 0');
   const precision = options.precision ?? DEFAULT_PRECISION;
   const rem = Number((pixels / rootFontSize).toFixed(precision));

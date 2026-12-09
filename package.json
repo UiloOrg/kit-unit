@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-unit",
   "version": "0.1.0",
-  "description": "Uilo 响应式单位转换：桌面 px、移动端 rem",
+  "description": "Uilo 响应式单位转换：布局 --uilo-unit、字号 --uilo-font-unit",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -34,8 +34,8 @@
   },
   "devDependencies": {
     "@uilo/cli-config": "^0.1.2",
-    "@uilo/cli-rules": "^0.1.0",
-    "@uilo/lint-config": "^0.1.1",
+    "@uilo/cli-rules": "^0.1.5",
+    "@uilo/lint-config": "^0.1.4",
     "@vitest/browser": "2.1.9",
     "@vitest/coverage-v8": "^2.1.8",
     "conventional-changelog": "^8.1.3",
@@ -64,10 +64,6 @@
     "access": "restricted"
   },
   "uilo": {
-    "titles": {
-      "zh-CN": "响应式单位",
-      "en-US": "Responsive units"
-    },
     "readmeBanner": {
       "light": "./assets/uilo-kit-lockup.svg",
       "dark": "./assets/uilo-kit-lockup-dark.svg",
