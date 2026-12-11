@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@uilo/cli-publish':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@uilo/config':
         specifier: ^0.2.0
         version: 0.2.0(@playwright/test@1.65.2)(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@5.9.3))(@typescript-eslint/utils@8.74.0(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@26.6.11))(vue@3.5.47(typescript@5.9.3)))(typescript@5.9.3)(vite@5.4.21(@types/node@26.6.11))(vitest@2.1.9)
@@ -757,9 +757,10 @@ packages:
     resolution: {integrity: sha512-XSZmOtMUbWCBIM+2BK134FyMFxmll1mW2mPLk/PSwYQYzGIPMgJAqL929U4qXVizLv7Xq5b7r41/o7Ombuwk0g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@uilo/cli-publish@0.1.0':
-    resolution: {integrity: sha512-7KyrjgUuzl9hM0SLr3k04pjPxJeyCWkttbqU3xYMKM+zTFhtQqwQ9BPFcKvEokfIqZtwvgBOzIJ88eqFlIgN7g==, tarball: http://127.0.0.1:4873/@uilo/cli-publish/-/cli-publish-0.1.0.tgz}
+  '@uilo/cli-publish@0.1.1':
+    resolution: {integrity: sha512-CZs2885fXZTZtgyriLMp+UrNoua46uHyty1xLEJIeLPT7gRpgwI0uTCmb8C93DAyQrM6KKDUkwfOELMgxAVfJw==, tarball: http://127.0.0.1:4873/@uilo/cli-publish/-/cli-publish-0.1.1.tgz}
     engines: {node: '>=24'}
+    hasBin: true
 
   '@uilo/config@0.2.0':
     resolution: {integrity: sha512-bsBEseQjR+4Ymp61omKbRspc8ChnHQMYPJZO2zxuQuEXjcLkFAEh6aJwdinScKU/go/X6cMcEWTYvJjb4etTVA==, tarball: http://127.0.0.1:4873/@uilo/config/-/config-0.2.0.tgz}
@@ -3564,7 +3565,7 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       eslint-visitor-keys: 5.0.1
 
-  '@uilo/cli-publish@0.1.0': {}
+  '@uilo/cli-publish@0.1.1': {}
 
   '@uilo/config@0.2.0(@playwright/test@1.65.2)(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@5.9.3))(@typescript-eslint/utils@8.74.0(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@26.6.11))(vue@3.5.47(typescript@5.9.3)))(typescript@5.9.3)(vite@5.4.21(@types/node@26.6.11))(vitest@2.1.9)':
     dependencies:
