@@ -13,10 +13,10 @@
 
 按当前响应式方案转换传入尺寸：布局输出 `calc(n * var(--uilo-unit))`（默认 1px），字号输出 `calc(n * var(--uilo-font-unit))`（默认 0.0625rem），不随触屏模式切换布局单位。
 
-- 分类：前端函数
-- 起始版本：0.1.0
+- 分类：函数
+- 起始版本：0.1.2
 - 仓库：[UiloOrg/kit-unit](https://github.com/UiloOrg/kit-unit)
-- 文档：[uilo.dev/zh-CN/components/kit-unit](https://uilo.dev/zh-CN/components/kit-unit)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/kit-unit](https://uiloorg.github.io/kit/zh-CN/components/kit-unit)
 
 ## 安装
 
