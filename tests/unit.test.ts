@@ -58,4 +58,38 @@ describe('isMobileUnitMode', () => {
     delete root.dataset.uiloTouch;
     delete root.dataset.uiloMobile;
   });
+
+  it('无触屏标记时按 pointer: coarse 媒体查询判断', () => {
+    const root = document.documentElement;
+    delete root.dataset.uiloTouch;
+    delete root.dataset.uiloMobile;
+    const descriptor = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+    const queries: string[] = [];
+    let coarse = true;
+    const fakeMatchMedia = (query: string): MediaQueryList => {
+      queries.push(query);
+      return {
+        matches: query === '(pointer: coarse)' && coarse,
+        media: query,
+        onchange: null,
+        addListener: () => undefined,
+        removeListener: () => undefined,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+        dispatchEvent: () => false,
+      } as MediaQueryList;
+    };
+    Object.defineProperty(window, 'matchMedia', { configurable: true, value: fakeMatchMedia });
+    try {
+      expect(isMobileUnitMode()).toBe(true);
+      coarse = false;
+      expect(isMobileUnitMode()).toBe(false);
+      expect(queries).toEqual(['(pointer: coarse)', '(pointer: coarse)']);
+    } finally {
+      if (descriptor) Object.defineProperty(window, 'matchMedia', descriptor);
+      else Reflect.deleteProperty(window, 'matchMedia');
+      delete root.dataset.uiloTouch;
+      delete root.dataset.uiloMobile;
+    }
+  });
 });
