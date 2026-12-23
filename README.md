@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-unit/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
-
 Converts incoming sizes for the current responsive plan: layout uses `calc(n * var(--uilo-unit))` (1px by default) and typography uses `calc(n * var(--uilo-font-unit))` (0.0625rem by default); touch mode never changes layout units.
 
 - Category: Functions
