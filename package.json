@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-unit",
   "version": "1.0.0",
-  "description": "Uilo 响应式单位转换：布局 --uilo-unit、字号 --uilo-font-unit",
+  "description": "Uilo responsive unit conversion: layout --uilo-unit and font --uilo-font-unit",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

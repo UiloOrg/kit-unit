@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -102,7 +102,7 @@ parsePx(value: DesignSize): number
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`number`
+**Returns**: `number`
 
 #### `isMobileUnitMode`
 
@@ -110,7 +110,7 @@ parsePx(value: DesignSize): number
 isMobileUnitMode(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `toUnit`
 
@@ -122,7 +122,7 @@ toUnit(value: DesignSize): string
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `px`
 
@@ -134,7 +134,7 @@ px(value: DesignSize): string
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `toFontUnit`
 
@@ -147,7 +147,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 | `value`    | `DesignSize`      | —       | —           |
 | `options?` | `FontUnitOptions` | `{}`    | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 ### Type definitions
 
