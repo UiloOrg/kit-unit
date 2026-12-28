@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-unit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Uilo responsive unit conversion: layout --uilo-unit and font --uilo-font-unit",
   "type": "module",
   "main": "./dist/index.js",
